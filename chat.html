@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Skillvora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><span class="logo-green">Skill</span>vora</a>
+            </div>
+            <nav class="nav">
+                <a href="services.html">Browse</a>
+                <a href="jobs.html">Jobs</a>
+                <a href="messages.html" class="active">Messages</a>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline">Sign In</a>
+                <a href="signup.html" class="btn btn-primary">Join</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Chat</h1>
+            </div>
+
+            <div class="chat-container" style="max-width: 800px; margin: 0 auto; border: 1px solid #e4e5e7; border-radius: 8px;">
+                <div class="chat-header" style="padding: 15px; border-bottom: 1px solid #e4e5e7; display: flex; align-items: center; gap: 10px;">
+                    <img src="https://placehold.co/40x40/1dbf73/ffffff?text=U" alt="User" style="border-radius: 50%;">
+                    <div>
+                        <h3 style="margin: 0;">User Name</h3>
+                        <p style="margin: 0; color: #74767e; font-size: 12px;">Online</p>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" style="height: 400px; padding: 15px; overflow-y: auto; background: #f9f9f9;">
+                    <p style="color: #74767e; text-align: center;">No messages yet. Start the conversation!</p>
+                </div>
+                
+                <div class="chat-input" style="padding: 15px; border-top: 1px solid #e4e5e7; display: flex; gap: 10px; align-items: center;">
+                    <button class="btn btn-outline" title="Attach file" style="padding: 8px;"><i class="fas fa-paperclip"></i></button>
+                    <button class="btn btn-outline" title="Add image" style="padding: 8px;"><i class="fas fa-image"></i></button>
+                    <button class="btn btn-outline" title="Add emoji" style="padding: 8px;" onclick="toggleEmojiPicker()"><i class="fas fa-smile"></i></button>
+                    <input type="text" placeholder="Type your message..." style="flex: 1; padding: 12px; border: 1px solid #e4e5e7; border-radius: 4px;">
+                    <button class="btn btn-primary" style="padding: 8px;"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                
+                <div id="emoji-picker" style="display: none; padding: 10px; border-top: 1px solid #e4e5e7; background: white;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;">
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('😊')">😊</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('👍')">👍</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('👏')">👏</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('🎉')">🎉</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('❤️')">❤️</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('😂')">😂</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('🔥')">🔥</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('✨')">✨</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('🚀')">🚀</span>
+                        <span style="cursor: pointer; font-size: 20px;" onclick="addEmoji('💯')">💯</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleEmojiPicker() {
+            const picker = document.getElementById('emoji-picker');
+            picker.style.display = picker.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function addEmoji(emoji) {
+            const input = document.querySelector('.chat-input input');
+            input.value += emoji;
+            toggleEmojiPicker();
+        }
+        
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+        
+        function sendMessage() {
+            const input = document.querySelector('.chat-input input');
+            const message = input.value.trim();
+            if (message) {
+                const messagesDiv = document.querySelector('.chat-messages');
+                const messageElement = document.createElement('div');
+                messageElement.style.marginBottom = '15px';
+                messageElement.style.textAlign = 'right';
+                messageElement.innerHTML = '<div style="background: #1dbf73; color: white; padding: 10px 15px; border-radius: 8px; max-width: 70%; display: inline-block;"><p style="margin: 0;">' + message + '</p></div>';
+                messagesDiv.appendChild(messageElement);
+                input.value = '';
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        }
+        
+        // Add event listener to send button
+        document.addEventListener('DOMContentLoaded', function() {
+            const sendButton = document.querySelector('.chat-input .btn-primary');
+            if (sendButton) {
+                sendButton.addEventListener('click', sendMessage);
+            }
+        });
+    </script>
+
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><span class="logo-green">Skill</span>vora</h3>
+                    <p>Connecting businesses with talented freelancers worldwide</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Categories</h4>
+                        <a href="category.html">Graphics & Design</a>
+                        <a href="category.html">Writing & Translation</a>
+                        <a href="category.html">Programming & Tech</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>About</h4>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="help.html">Help Center</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="terms.html">Terms</a>
+                        <a href="privacy.html">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skillvora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

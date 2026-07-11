@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Skillvora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><span class="logo-green">Skill</span>vora</a>
+            </div>
+            <nav class="nav">
+                <a href="category.html">Browse</a>
+                <a href="#">Messages</a>
+                <a href="#">Orders</a>
+            </nav>
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                <a href="index.html" class="btn btn-primary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <p>Manage your orders and services</p>
+            </div>
+
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="user-info">
+                        <img src="https://placehold.co/80x80/1dbf73/ffffff?text=A" alt="User">
+                        <h3>Alex M.</h3>
+                        <p>Logo Designer</p>
+                    </div>
+                    <nav class="dashboard-nav">
+                        <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Overview</a>
+                        <a href="#"><i class="fas fa-shopping-cart"></i> Orders</a>
+                        <a href="#"><i class="fas fa-heart"></i> Saved Services</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-wallet"></i> Earnings</a>
+                    </nav>
+                </div>
+
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>$1,245</h3>
+                            <p>Total Earnings</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>12</h3>
+                            <p>Active Orders</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>5.0</h3>
+                            <p>Average Rating</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>500+</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h2>Recent Orders</h2>
+                        <div class="orders-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Logo Design for TechStart</td>
+                                        <td>Chris Johnson</td>
+                                        <td><span class="status in-progress">In Progress</span></td>
+                                        <td>$49</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Brand Identity Package</td>
+                                        <td>Sarah Williams</td>
+                                        <td><span class="status delivered">Delivered</span></td>
+                                        <td>$99</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Business Card Design</td>
+                                        <td>Michael Brown</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>$25</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h2>Your Services</h2>
+                        <div class="services-list">
+                            <div class="service-item">
+                                <img src="https://placehold.co/100x80/333333/ffffff?text=Logo" alt="Service">
+                                <div class="service-details">
+                                    <h4>Logo Design Service</h4>
+                                    <p>Active • 256 orders</p>
+                                </div>
+                                <div class="service-actions">
+                                    <button class="btn btn-outline">Edit</button>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <img src="https://placehold.co/100x80/444444/ffffff?text=Brand" alt="Service">
+                                <div class="service-details">
+                                    <h4>Complete Brand Identity</h4>
+                                    <p>Active • 128 orders</p>
+                                </div>
+                                <div class="service-actions">
+                                    <button class="btn btn-outline">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><span class="logo-green">Skill</span>vora</h3>
+                    <p>Connecting businesses with talented freelancers worldwide</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Categories</h4>
+                        <a href="category.html">Graphics & Design</a>
+                        <a href="category.html">Writing & Translation</a>
+                        <a href="category.html">Programming & Tech</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>About</h4>
+                        <a href="#">Careers</a>
+                        <a href="#">Press</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skillvora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

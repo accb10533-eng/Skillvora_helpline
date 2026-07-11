@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Skillvora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><span class="logo-green">Skill</span>vora</a>
+            </div>
+            <nav class="nav">
+                <a href="services.html">Browse Services</a>
+                <a href="freelancers.html">Browse Freelancers</a>
+                <a href="jobs.html">Browse Jobs</a>
+            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-primary">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-page">
+        <div class="container">
+            <div class="auth-card">
+                <h2>Admin Login</h2>
+                <p>Access the admin panel with your credentials</p>
+                <form class="auth-form" onsubmit="return handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="admin@jobnest.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+                </form>
+                <p class="auth-switch"><a href="login.html">User Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Hardcoded admin credentials
+            const adminEmail = 'admin@jobnest.com';
+            const adminPassword = 'J0bN3st@Adm1n#2024!';
+            
+            if (email === adminEmail && password === adminPassword) {
+                alert('Admin login successful! Redirecting to admin panel...');
+                window.location.href = 'admin.html';
+            } else {
+                alert('Invalid admin credentials. Please try again.');
+            }
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><span class="logo-green">Skill</span>vora</h3>
+                    <p>Connecting businesses with talented freelancers worldwide</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Categories</h4>
+                        <a href="category.html">Graphics & Design</a>
+                        <a href="category.html">Writing & Translation</a>
+                        <a href="category.html">Programming & Tech</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>About</h4>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="help.html">Help Center</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="terms.html">Terms</a>
+                        <a href="privacy.html">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skillvora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

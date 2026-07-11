@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Skillvora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><span class="logo-green">Skill</span>vora</a>
+            </div>
+            <nav class="nav">
+                <a href="admin.html" class="active">Dashboard</a>
+                <a href="admin-users.html">Users</a>
+                <a href="admin-services.html">Services</a>
+            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-primary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your platform</p>
+            </div>
+
+            <div class="dashboard-layout">
+                <div class="dashboard-sidebar">
+                    <div class="user-info">
+                        <img src="https://placehold.co/80x80/1dbf73/ffffff?text=A" alt="Admin">
+                        <h3>Admin User</h3>
+                        <p>Administrator</p>
+                    </div>
+                    <nav class="dashboard-nav">
+                        <a href="admin.html" class="active"><i class="fas fa-home"></i> Overview</a>
+                        <a href="admin-users.html"><i class="fas fa-users"></i> Users</a>
+                        <a href="admin-services.html"><i class="fas fa-list"></i> Services</a>
+                        <a href="admin-orders.html"><i class="fas fa-shopping-cart"></i> Orders</a>
+                        <a href="admin-payments.html"><i class="fas fa-credit-card"></i> Payments</a>
+                        <a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a>
+                    </nav>
+                </div>
+
+                <div class="dashboard-main">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>0</h3>
+                            <p>Total Users</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>0</h3>
+                            <p>Total Services</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>0</h3>
+                            <p>Total Jobs</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h2>Recent Activity</h2>
+                        <p style="color: #74767e;">No activity yet. The platform is ready for users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><span class="logo-green">Skill</span>vora</h3>
+                    <p>Connecting businesses with talented freelancers worldwide</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Categories</h4>
+                        <a href="category.html">Graphics & Design</a>
+                        <a href="category.html">Writing & Translation</a>
+                        <a href="category.html">Programming & Tech</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>About</h4>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="help.html">Help Center</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="terms.html">Terms</a>
+                        <a href="privacy.html">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skillvora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

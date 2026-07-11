@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Freelancers - Skillvora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><span class="logo-green">Skill</span>vora</a>
+            </div>
+            <nav class="nav">
+                <a href="services.html">Browse Services</a>
+                <a href="freelancers.html" class="active">Browse Freelancers</a>
+                <a href="jobs.html">Browse Jobs</a>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline">Sign In</a>
+                <a href="signup.html" class="btn btn-primary">Join</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Header -->
+    <section class="category-header">
+        <div class="container">
+            <h1>Browse Freelancers</h1>
+            <p>Find talented professionals for your project</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for freelancers...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Freelancers Section -->
+    <section class="services">
+        <div class="container">
+            <div class="services-header">
+                <h2>Freelancers</h2>
+            </div>
+            <div class="services-grid" id="freelancersGrid">
+                <div class="loading">Loading freelancers...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><span class="logo-green">Skill</span>vora</h3>
+                    <p>Connecting businesses with talented freelancers worldwide</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Categories</h4>
+                        <a href="category.html">Graphics & Design</a>
+                        <a href="category.html">Writing & Translation</a>
+                        <a href="category.html">Programming & Tech</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>About</h4>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="help.html">Help Center</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="terms.html">Terms</a>
+                        <a href="privacy.html">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skillvora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Supabase configuration - replace with your actual anon key
+        const SUPABASE_URL = 'https://clohtnvtpnkgaqtexnzd.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // Replace with your actual anon key
+        
+        // Fetch data from Supabase REST API
+        async function fetchFromSupabase(endpoint) {
+            const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
+            const response = await fetch(url, {
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Supabase error: ${response.status} ${response.statusText}`);
+            }
+            
+            return response.json();
+        }
+        
+        // Render freelancer card
+        function renderFreelancerCard(freelancer) {
+            return `
+                <a href="freelancer-profile.html?id=${freelancer.id}" class="service-card">
+                    <div class="service-info">
+                        <div class="freelancer-avatar">
+                            <img src="https://placehold.co/80x80/1dbf73/ffffff?text=${(freelancer.name || 'F').charAt(0)}" alt="${freelancer.name}">
+                        </div>
+                        <h3>${freelancer.name || 'Unknown Freelancer'}</h3>
+                        <p style="color: #74767e;">${freelancer.skills || 'No skills listed'}</p>
+                        <div class="freelancer-meta">
+                            <span class="rating"><i class="fas fa-star"></i> ${freelancer.rating || '0.0'}</span>
+                            <span class="level">Level ${freelancer.level || '1'}</span>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+        
+        // Load freelancers from Supabase
+        async function loadFreelancers() {
+            const freelancersGrid = document.getElementById('freelancersGrid');
+            
+            try {
+                const freelancers = await fetchFromSupabase('users?select=*&role=eq.freelancer');
+                
+                if (freelancers && freelancers.length > 0) {
+                    freelancersGrid.innerHTML = freelancers.map(renderFreelancerCard).join('');
+                } else {
+                    freelancersGrid.innerHTML = '<p style="color: #74767e; grid-column: 1 / -1; text-align: center; padding: 40px;">No freelancers registered yet. <a href="signup.html">Be the first to join</a></p>';
+                }
+            } catch (error) {
+                console.error('Error loading freelancers:', error);
+                freelancersGrid.innerHTML = '<p style="color: #ff6b6b; grid-column: 1 / -1; text-align: center; padding: 40px;">Error loading freelancers. Please check your Supabase configuration.</p>';
+            }
+        }
+        
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', async function() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                const freelancersGrid = document.getElementById('freelancersGrid');
+                freelancersGrid.innerHTML = '<div class="loading">Searching...</div>';
+                
+                try {
+                    const freelancers = await fetchFromSupabase(`users?select=*&role=eq.freelancer&name=ilike.*${encodeURIComponent(query)}*`);
+                    if (freelancers && freelancers.length > 0) {
+                        freelancersGrid.innerHTML = freelancers.map(renderFreelancerCard).join('');
+                    } else {
+                        freelancersGrid.innerHTML = '<p style="color: #74767e; grid-column: 1 / -1; text-align: center; padding: 40px;">No freelancers found matching your search.</p>';
+                    }
+                } catch (error) {
+                    console.error('Error searching freelancers:', error);
+                    freelancersGrid.innerHTML = '<p style="color: #ff6b6b; grid-column: 1 / -1; text-align: center; padding: 40px;">Error searching freelancers.</p>';
+                }
+            }
+        });
+        
+        // Load freelancers on page load
+        document.addEventListener('DOMContentLoaded', loadFreelancers);
+    </script>
+</body>
+</html>
